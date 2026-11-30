@@ -31,8 +31,13 @@ let createErrorPending = mockError === 'create'
 
 export const handlers = [
   http.get('/api/sessions', async () => {
+    // Decide on arrival, not after the random delay: StrictMode sends two
+    // concurrent GETs (the first is aborted by the client but still reaches
+    // this handler), and both must fail. Retry is only possible after a 500
+    // was delivered, by which time the flag is cleared.
+    const shouldFail = listErrorPending
     await delay()
-    if (listErrorPending) {
+    if (shouldFail) {
       listErrorPending = false
       return new HttpResponse(null, { status: 500 })
     }
