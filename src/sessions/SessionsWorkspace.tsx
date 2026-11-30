@@ -6,7 +6,7 @@ import { SESSION_STATUSES, type Session, type SessionStatus } from './types'
 type LoadState = 'loading' | 'error' | 'success'
 type StatusFilter = 'all' | SessionStatus
 
-const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
+const dateTimeFormat = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
   timeStyle: 'short',
 })

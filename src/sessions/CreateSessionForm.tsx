@@ -98,7 +98,7 @@ export function CreateSessionForm({ onCreated, onCancel }: CreateSessionFormProp
         <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Creating…' : 'Create session'}
         </button>
-        <button type="button" onClick={onCancel}>
+        <button type="button" onClick={onCancel} disabled={isSubmitting}>
           Cancel
         </button>
       </div>
