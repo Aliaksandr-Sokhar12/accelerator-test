@@ -27,10 +27,10 @@ Add one row for each role invocation or important correction. Preserve each prom
 
 ## Manual Browser Observation
 
-- Command and URL: `<actual command and discovered URL>`
-- Flow exercised: `<list -> filter -> create>`
-- Observed result: `<what actually happened>`
-- Unverified or incomplete behavior: `<none or short list>`
+- Command and URL: `npm run dev` → http://localhost:5173/ (+ /?mockError=list, /?mockError=create)
+- Flow exercised: `list -> filter (completed, cancelled, All) -> create; validation (title "ac", past date); list error; create error`
+- Observed result: `список загружен из mock API и отсортирован по дате по возрастанию; фильтр completed показывает только 2 completed-сессии; созданная сессия "new filter" появилась со статусом scheduled на своём месте по дате, фильтр = All; название "ac" → "Title must be 3–80 characters."; дата в прошлом (14.10.2026) → "Start date and time must be in the future.", запрос не отправлен; /?mockError=list → "Could not load sessions." и кнопка Retry; /?mockError=create → "Could not create session. Please try again.", название и дата сохранены в форме, кнопка Create session активна`
+- Unverified or incomplete behavior: `успешная загрузка после Retry и успешная повторная отправка после ошибки создания — не подтверждены скриншотами; защита от двойного клика вручную не проверялась; до исправления даты отображались в русской локали браузера (D12/AC20) — исправлено coder (en-US), отображение после исправления в браузере ещё не проверено`
 
 ## Completion
 
